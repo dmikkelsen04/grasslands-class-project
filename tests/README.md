@@ -1,8 +1,10 @@
 # Test plan
 
-No gameplay tests exist yet because gameplay has not been implemented. The initial CI check parses/formats Luau and builds the place; that is not unit or integration coverage.
+CI parses/formats Luau, builds the place, runs 28 pure gameplay cases with **Lune 0.10.5**, and runs `tests/map_structure.py` and `tests/creature_assets.py`. The map checks cover spawn placement, original floor connections, the closed biome exit, anchoring, and absence of legacy interactions. Creature checks cover all eight rigs, internal joint connectivity, one anchored root, and valid matching idle/walk pose data.
 
-Each gameplay PR should add tests for its pure rules and record Studio validation for Roblox-dependent behavior. Planned automated coverage includes catch validation/cooldowns, concurrent catch award handling, unique collection entries, and saved-data failure handling.
+`creatures.studio.server.luau` and `creatures.studio.client.luau` retain the original two-client creature regression harness. The new `gameplay.studio.*` harness checks catch contention, player eligibility, distance/wall/cooldown rejection, duplicate species, private index replication and session-store reload. The same `cases/*_Test.luau` modules run through Lune (`.tools/lune/lune.exe run tests/run`) and the adapted Roblox Studio `RunUnitTest` harness. No third-party test package is required. See [release review and repeatable test commands](../docs/release-review.md).
+
+Pure tests cover invalid catch inputs, unique and isolated collections, corrupt/future schemas, failed loads/writes, retry recovery, stale concurrent saves and discoveries arriving during a save. Studio multiplayer checks cover engine-dependent contention and replication. These Studio checks are not executed by Actions. The fake/session-store tests do not prove actual cloud persistence; real published-experience rejoin testing remains pending. No coverage percentage or human playtest is claimed.
 
 Manual acceptance evidence should record commit, date, tester, scenario, expected result, actual result, and relevant screenshot/video. Include:
 
