@@ -9,7 +9,8 @@ if ($env:PROCESSOR_ARCHITECTURE -ne 'AMD64') {
 
 $releases = @(
     @{ Name = 'rojo'; Url = 'https://github.com/rojo-rbx/rojo/releases/download/v7.7.1/rojo-7.7.1-windows-x86_64.zip' },
-    @{ Name = 'stylua'; Url = 'https://github.com/JohnnyMorganz/StyLua/releases/download/v2.6.0/stylua-windows-x86_64.zip' }
+    @{ Name = 'stylua'; Url = 'https://github.com/JohnnyMorganz/StyLua/releases/download/v2.6.0/stylua-windows-x86_64.zip' },
+    @{ Name = 'lune'; Url = 'https://github.com/lune-org/lune/releases/download/v0.10.5/lune-0.10.5-windows-x86_64.zip' }
 )
 
 foreach ($release in $releases) {
