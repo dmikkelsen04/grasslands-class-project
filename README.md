@@ -4,9 +4,11 @@ A new Roblox software engineering class project: one small, playable grasslands 
 
 ## Current state
 
-Issue #2 map implementation copies the original spawn and grasslands at their original scale and positions: five static plots, the safe-zone stripe, pond, barn, cornfield, trees, five encounter grass patches, and original cliff walls. All five bikes and the Munch Ball display (balls, pedestals, and labels) are removed. A matching wall closes the exit to omitted biomes. Eight original grasslands creatures now spawn, roam, and play their idle/walk animations. Catching, the collection index, and persistence are **not implemented**. See [creature implementation and tests](docs/creature-review.md).
+The original-size spawn and grasslands contain eight roaming, animated creatures. Approach one and press **E**, gamepad **X**, or tap **Catch**; open the **Field guide** to see your discoveries. Server validation, private collection updates, duplicate protection, versioned save/load handling and automated gameplay tests are implemented. Bikes and the old Munch Ball display are removed; a matching wall closes the exit to omitted biomes.
 
-Development starts with this repository. The map geometry and layout are explicitly reused prior work from the owner's Catch a Shiny place, recorded in [the asset register](docs/assets.md). New class work covers extraction, removing legacy interactions/bikes, packaging, closing the biome exit, validation, and future gameplay. Reusing a map does not count as creating it during this project.
+**Ready-to-open game:** [release/GrasslandsClassProject.rbxl](release/GrasslandsClassProject.rbxl). Download the file from GitHub, open it in Studio and press Play. Local Studio defaults to an explicitly labeled session-only demo. Published servers use Roblox DataStores. **Real cloud save/rejoin acceptance is still pending**, as is the final PR's peer review/merge. See [release evidence and limitations](docs/release-review.md), [demo guide](docs/demo.md), and [current board](docs/board.md).
+
+Development starts with this repository. Map geometry, creature models and animation poses are explicitly reused prior work from the owner's Catch a Shiny place, recorded in [the asset register](docs/assets.md). New class work covers extraction, packaging, closing the biome exit, validation, and the gameplay implementation. Reusing art does not count as creating it during this project. The remaining gameplay was implemented with Codex at Danny's request on December 9; see [the delivery log](docs/sprints/delivery-2026-12-09.md).
 
 ## Scope
 
@@ -21,7 +23,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/setup.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/check.ps1
 ```
 
-The setup script downloads pinned official releases of Rojo 7.7.1 and StyLua 2.6.0 into this repository's ignored `.tools` directory. The check script validates Luau formatting/syntax and builds `build/grasslands.rbxlx`.
+The setup script downloads pinned official releases of Rojo 7.7.1, StyLua 2.6.0 and Lune 0.10.5 into this repository's ignored `.tools` directory. The check script validates Luau formatting/syntax, runs 28 gameplay tests and builds `build/grasslands.rbxlx` plus `build/GrasslandsClassProject.rbxl`. Python 3 structural checks also run in CI.
 
 Open **that generated file** in Studio and press Play. Walk through the entrance to the meadow, visit the pond and barn, and test the cliff boundaries. Confirm both startup messages appear in Output. See [map validation and review](docs/map-review.md). The original game is not needed to build this version. The reused ground texture is a hosted Roblox asset and needs normal Roblox asset access.
 
@@ -44,12 +46,13 @@ GitHub protection applies to GitHub, not Studio publishing. A merge does not aut
 - `src/ui`: UI instances exported for Rojo.
 - `world/grasslands`: the zone's exported models.
 - `assets/creatures`: approved reusable visual assets.
-- `tests`: test plan; automated gameplay tests will accompany features.
+- `tests`: pure gameplay cases, map/asset validators, and isolated Studio integration harnesses.
+- `release`: final binary place and its provenance/hash manifest.
 - `docs`: scope, backlog, asset provenance, sprint records, and development evidence.
 
 ## Validation and limitations
 
-CI runs **Build and format** on pushes to `main` and on PRs. It checks formatting/Luau parsing with StyLua, builds the place with Rojo, and runs Python map-structure assertions (anchoring, safe spawn, continuous ground, the sealed biome exit, bike removal, and no embedded legacy gameplay), plus rig connectivity and animation-data validation. It does not run Roblox gameplay, type checking, or gameplay unit/integration tests yet. No gameplay coverage percentage is claimed.
+CI runs the required **Build and format** check on pushes to `main` and PRs. It checks formatting/Luau parsing, builds the place, runs 28 pure gameplay tests with Lune, and validates map structure, rigs and animation data. It also checks that the committed binary release matches a clean build. Studio two-client and device checks are recorded separately; Actions does not run Roblox or a Luau type checker. No coverage percentage is claimed.
 
 CI retains the built place as a review artifact. Reviewers must also check the PR's Studio test evidence, especially for visual and multiplayer changes. No Roblox credentials or deployment keys are required for this workflow.
 
