@@ -1,3 +1,10 @@
 --!strict
--- Infrastructure only. Implement gameplay through reviewed feature pull requests.
+local creatures = require(script.Parent.CreatureService)
+creatures:Start()
+local gameplay = require(script.Parent.GameplayService)
+gameplay:Start()
+game:BindToClose(function()
+	gameplay:Stop()
+	creatures:Stop()
+end)
 print("Grasslands class project: server ready")

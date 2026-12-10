@@ -1,0 +1,45 @@
+{
+  "launched": true,
+  "report": {
+    "ok": true,
+    "result": {
+      "players": 2,
+      "clients": {
+        "-1": {
+          "animations": 8,
+          "rows": 8,
+          "count": 1,
+          "ready": true
+        },
+        "-2": {
+          "animations": 8,
+          "rows": 8,
+          "count": 0,
+          "ready": true
+        }
+      },
+      "checks": {
+        "persistence": "save and fresh profile reload passed in explicitly isolated session store; not a cloud rejoin",
+        "contention": "one winner; other collection unchanged",
+        "validation": "invalid target, distance, wall, cooldown, dead player, duplicate species, respawn passed",
+        "clientIsolation": "eight rows each; catching player 1, other player 0",
+        "unitTests": {
+          "run": 28,
+          "failed": 0,
+          "passed": 28
+        }
+      }
+    },
+    "checks": {
+      "persistence": "save and fresh profile reload passed in explicitly isolated session store; not a cloud rejoin",
+      "contention": "one winner; other collection unchanged",
+      "validation": "invalid target, distance, wall, cooldown, dead player, duplicate species, respawn passed",
+      "clientIsolation": "eight rows each; catching player 1, other player 0",
+      "unitTests": {
+        "run": 28,
+        "failed": 0,
+        "passed": 28
+      }
+    }
+  }
+}

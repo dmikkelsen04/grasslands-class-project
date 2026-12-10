@@ -25,20 +25,35 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p .tools/rojo .tools/stylua build
+          mkdir -p .tools/rojo .tools/stylua .tools/lune build
           curl --fail --location --retry 3 https://github.com/rojo-rbx/rojo/releases/download/v7.7.1/rojo-7.7.1-linux-x86_64.zip -o .tools/rojo.zip
           curl --fail --location --retry 3 https://github.com/JohnnyMorganz/StyLua/releases/download/v2.6.0/stylua-linux-x86_64.zip -o .tools/stylua.zip
           unzip -q .tools/rojo.zip -d .tools/rojo
           unzip -q .tools/stylua.zip -d .tools/stylua
-          chmod +x .tools/rojo/rojo .tools/stylua/stylua
+          curl --fail --location --retry 3 https://github.com/lune-org/lune/releases/download/v0.10.5/lune-0.10.5-linux-x86_64.zip -o .tools/lune.zip
+          unzip -q .tools/lune.zip -d .tools/lune
+          chmod +x .tools/rojo/rojo .tools/stylua/stylua .tools/lune/lune
       - name: Check Luau formatting and syntax
-        run: .tools/stylua/stylua --check src
+        run: .tools/stylua/stylua --check src tools tests
       - name: Build Roblox place
         run: .tools/rojo/rojo build default.project.json --output build/grasslands.rbxlx
+      - name: Gameplay unit tests
+        run: .tools/lune/lune run tests/run
+      - name: Validate map structure
+        run: python3 tests/map_structure.py build/grasslands.rbxlx
+      - name: Validate creature rigs and animation data
+        run: python3 tests/creature_assets.py build/grasslands.rbxlx
+      - name: Verify committed final place matches source
+        run: |
+          .tools/rojo/rojo build default.project.json --output build/GrasslandsClassProject.rbxl
+          cmp release/GrasslandsClassProject.rbxl build/GrasslandsClassProject.rbxl
+          python3 tests/release_manifest.py
       - name: Upload review build
         uses: actions/upload-artifact@v4
         with:
           name: grasslands-${{ github.sha }}
-          path: build/grasslands.rbxlx
+          path: |
+            build/grasslands.rbxlx
+            build/GrasslandsClassProject.rbxl
           if-no-files-found: error
           retention-days: 14
