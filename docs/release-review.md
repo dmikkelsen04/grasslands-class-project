@@ -31,6 +31,10 @@ Danny requested completion of the remaining issues on December 9. Codex implemen
 
 **Not yet demonstrated:** a real Roblox cloud save followed by leaving and rejoining a published class experience. Local demo/session-store reload tests do not establish cross-server persistence. Follow the cloud checklist below before marking issue #8 accepted. No percent coverage or live-player load test is claimed. Existing local Studio plugins logged `MapGeneratorPlugin` and Animation Spoofer warnings; these plugins are not packaged in this repository.
 
+The attempt to probe Roblox cloud permissions in this session returned `MCP tool call requires approval, but approval policy is never`. No cloud publication or data access was attempted through a different route after that block. Restoring the required tool approval/access and completing the cloud checklist needs the owner.
+
+Final integration: [PR #14](https://github.com/dmikkelsen04/grasslands-class-project/pull/14). The initial final-release CI passed, including the clean binary comparison: [Build and format](https://github.com/dmikkelsen04/grasslands-class-project/actions/runs/48446398281/job/148811049719). Consult the PR for the latest head's check and approval status.
+
 ## Cloud persistence acceptance checklist
 
 1. Open the final `.rbxl` and publish it to a **separate class-project test experience**, not the original game. Keep it private while testing.

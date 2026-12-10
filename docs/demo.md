@@ -17,6 +17,7 @@ The local file shows **Local demo — progress lasts only this server session**.
 
 ## Evidence links
 
+- [Final gameplay and downloadable place PR #14](https://github.com/dmikkelsen04/grasslands-class-project/pull/14) — final integrated review, CI and release artifact.
 - [Planning PR #12](https://github.com/dmikkelsen04/grasslands-class-project/pull/12) — merged; recorded schedule and ownership.
 - [Map PR #11](https://github.com/dmikkelsen04/grasslands-class-project/pull/11) — original map iterations and teammate review.
 - [Creature PR #13](https://github.com/dmikkelsen04/grasslands-class-project/pull/13) — model import, movement, animation and teammate review.
